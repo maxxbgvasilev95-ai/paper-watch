@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Watch | Иновативен Хартиен Часовник</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Work+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-primary: #F5F5F7;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #E8E8EA;
+            --text-primary: #1D1D1F;
+            --text-secondary: #6E6E73;
+            --accent: #5E5E62;
+            --accent-hover: #3D3D40;
+            --border: #D2D2D7;
+            --error: #FF3B30;
+            --success: #34C759;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            position: relative;
+            background:
+                linear-gradient(180deg, #FFFFFF 0%, #F5F5F7 100%),
+                radial-gradient(circle at 20% 50%, rgba(94, 94, 98, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(94, 94, 98, 0.02) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .product-badge {
+            display: inline-block;
+            padding: 8px 24px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            animation: fadeInDown 0.8s ease;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #1D1D1F 0%, #5E5E62 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(18px, 2.5vw, 24px);
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            font-weight: 300;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        /* Product Section */
+        .product-section {
+            padding: 80px 24px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #FAFAFA 0%, #E8E8EA 100%);
+            border-radius: 24px;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--shadow);
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-info h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .product-features {
+            list-style: none;
+            margin: 32px 0;
+        }
+
+        .product-features li {
+            padding: 16px 0;
+            padding-left: 32px;
+            position: relative;
+            font-size: 18px;
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+
+        .product-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item img {
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .image-caption {
+            text-align: center;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Pricing Calculator */
+        .pricing-section {
+            padding: 80px 24px;
+            background: var(--bg-primary);
+        }
+
+        .pricing-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px var(--shadow);
+            text-align: center;
+        }
+
+        .pricing-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #5E5E62 0%, #3D3D40 100%);
+        }
+
+        .pricing-card h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 36px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .pricing-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 48px;
+            font-size: 16px;
+        }
+
+        .quantity-selector {
+            margin-bottom: 40px;
+        }
+
+        .quantity-label {
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+        }
+
+        .quantity-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .quantity-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .quantity-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .quantity-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px;
+            background: var(--bg-primary);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .quantity-option input:checked+label {
+            border-color: var(--accent);
+            background: var(--bg-secondary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(94, 94, 98, 0.15);
+        }
+
+        .quantity-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .quantity-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: var(--bg-secondary);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 2px 12px rgba(52, 199, 89, 0.3);
+            white-space: nowrap;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: translateX(-50%) scale(1);
+            }
+
+            50% {
+                transform: translateX(-50%) scale(1.05);
+            }
+        }
+
+        .price-display {
+            background: var(--bg-tertiary);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+            border: 2px solid var(--border);
+        }
+
+        .price-breakdown {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .total-price {
+            font-family: 'Syne', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .savings {
+            color: var(--success);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Order Form */
+        .order-form {
+            margin-top: 48px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-label .required {
+            color: var(--accent);
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 16px;
+            font-family: 'Work Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(94, 94, 98, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .courier-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .courier-option {
+            position: relative;
+        }
+
+        .courier-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .courier-option label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .courier-option input:checked+label {
+            border-color: var(--accent);
+            background: var(--bg-secondary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: #34C759;
+            color: var(--bg-secondary);
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            font-family: 'Syne', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 32px;
+            box-shadow: 0 4px 16px rgba(52, 199, 89, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: #248a3d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(52, 199, 89, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .form-note {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 16px;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 48px;
+            background: #F0FDF4;
+            border: 2px solid var(--success);
+            border-radius: 24px;
+            margin-top: 32px;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .success-message h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            margin-bottom: 16px;
+            color: var(--success);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .pricing-card {
+                padding: 32px 24px;
+            }
+
+            .form-row,
+            .courier-options {
+                grid-template-columns: 1fr;
+            }
+
+            .quantity-options {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            .total-price {
+                font-size: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Banner -->
+    <div style="width: 100%; height: auto; overflow: hidden;">
+        <img src="product-images/hero-banner-hq.png" alt="Paper Watch Banner"
+            style="width: 100%; height: auto; display: block;">
+    </div>
+
+
+
+    <!-- Product Details -->
+    <section class="product-section">
+        <div class="container">
+            <div class="sequential-gallery">
+                <style>
+                    .sequential-gallery {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 24px;
+                        max-width: 1000px;
+                        margin: 0 auto;
+                    }
+
+                    .seq-image {
+                        width: 100%;
+                        height: auto;
+                        border-radius: 16px;
+                        box-shadow: 0 4px 20px var(--shadow);
+                        cursor: zoom-in;
+                        transition: transform 0.3s ease;
+                    }
+
+                    .seq-image:hover {
+                        transform: scale(1.02);
+                    }
+
+                    /* Lightbox Styles */
+                    .lightbox {
+                        display: none;
+                        position: fixed;
+                        z-index: 1000;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background-color: rgba(0, 0, 0, 0.9);
+                        justify-content: center;
+                        align-items: center;
+                        cursor: zoom-out;
+                    }
+
+                    .lightbox img {
+                        max-width: 90%;
+                        max-height: 90vh;
+                        object-fit: contain;
+                        box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+                        animation: zoomIn 0.3s ease;
+                    }
+
+                    @keyframes zoomIn {
+                        from {
+                            transform: scale(0.9);
+                            opacity: 0;
+                        }
+
+                        to {
+                            transform: scale(1);
+                            opacity: 1;
+                        }
+                    }
+
+                    .seq-image-wrapper {
+                        position: relative;
+                        border-radius: 16px;
+                        overflow: hidden;
+                        box-shadow: 0 4px 20px var(--shadow);
+                        cursor: zoom-in;
+                        transition: transform 0.3s ease;
+                    }
+
+                    .seq-image-wrapper:hover {
+                        transform: scale(1.02);
+                    }
+
+                    .seq-overlay {
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        width: 100%;
+                        background: #34C759;
+                        padding: 32px;
+                        text-align: right;
+                        color: white;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        align-items: flex-end;
+                    }
+
+                    .seq-overlay h3 {
+                        font-family: 'Syne', sans-serif;
+                        font-size: clamp(20px, 4vw, 24px);
+                        font-weight: 700;
+                        margin: 0;
+                        line-height: 1.2;
+                    }
+
+                    .seq-overlay h2 {
+                        font-family: 'Syne', sans-serif;
+                        font-size: clamp(32px, 6vw, 56px);
+                        font-weight: 800;
+                        margin: 4px 0 8px;
+                        line-height: 1;
+                        text-transform: uppercase;
+                    }
+
+                    .seq-overlay p {
+                        font-family: 'Work Sans', sans-serif;
+                        font-size: clamp(14px, 3vw, 18px);
+                        margin: 0;
+                        opacity: 0.95;
+                        font-weight: 500;
+                    }
+                </style>
+
+                <img src="product-images/seq-promo.jpg" class="seq-image" alt="Better Performance"
+                    onclick="openLightbox(this.src)">
+                <img src="product-images/seq-gamer.jpg" class="seq-image" alt="Gamer Model"
+                    onclick="openLightbox(this.src)">
+                <div class="seq-image-wrapper" onclick="openLightbox('product-images/seq-couple.jpg')">
+                    <img src="product-images/seq-couple.jpg" class="seq-image" alt="For Everyone">
+                    <div class="seq-overlay">
+                        <h3>Хартиен Часовник</h3>
+                        <h2>PAPERWATCH</h2>
+                        <p>Носи го и ще бъдеш <br> най-готиният в квартала.</p>
+                    </div>
+                </div>
+                <img src="product-images/seq-water.png" class="seq-image" alt="Waterproof"
+                    onclick="openLightbox(this.src)">
+                <img src="product-images/seq-collection.jpg" class="seq-image" alt="Collection"
+                    onclick="openLightbox(this.src)">
+            </div>
+
+            <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+                <img id="lightbox-img" src="" alt="Full Screen Image">
+            </div>
+
+            <script>
+                function openLightbox(src) {
+                    const lightbox = document.getElementById('lightbox');
+                    const lightboxImg = document.getElementById('lightbox-img');
+                    lightboxImg.src = src;
+                    lightbox.style.display = 'flex';
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling
+                }
+
+                function closeLightbox() {
+                    document.getElementById('lightbox').style.display = 'none';
+                    document.body.style.overflow = 'auto'; // Restore scrolling
+                }
+            </script>
+        </div>
+    </section>
+
+    <!-- Pricing & Order -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="pricing-card">
+                <h2>Поръчай Сега</h2>
+                <p class="pricing-subtitle">Изберете количество и вземете най-добрата цена</p>
+
+                <!-- Model Selection Grid -->
+                <style>
+                    .model-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                        gap: 16px;
+                        margin-bottom: 32px;
+                        text-align: center;
+                    }
+
+                    .model-card {
+                        background: var(--bg-primary);
+                        border: 2px solid var(--border);
+                        border-radius: 12px;
+                        padding: 12px;
+                        transition: all 0.3s ease;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        position: relative;
+                    }
+
+                    .model-card.selected {
+                        border-color: var(--success);
+                        background: #F0FFF4;
+                    }
+
+                    /* Green Badge for popular models if needed, skipping for now */
+
+                    .model-img {
+                        width: 100%;
+                        aspect-ratio: 1;
+                        object-fit: cover;
+                        border-radius: 8px;
+                        margin-bottom: 8px;
+                    }
+
+                    .model-name {
+                        font-family: 'Syne', sans-serif;
+                        font-size: 14px;
+                        font-weight: 700;
+                        line-height: 1.2;
+                        margin-bottom: 8px;
+                        min-height: 34px;
+                        /* Ensure alignment */
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .qty-control {
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 8px;
+                        margin-top: auto;
+                        background: #fff;
+                        border-radius: 100px;
+                        padding: 4px;
+                        border: 1px solid var(--border);
+                    }
+
+                    .qty-btn {
+                        width: 28px;
+                        height: 28px;
+                        border-radius: 50%;
+                        border: none;
+                        background: var(--bg-tertiary);
+                        color: var(--text-primary);
+                        font-weight: bold;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: all 0.2s;
+                    }
+
+                    .qty-btn:hover {
+                        background: var(--accent);
+                        color: white;
+                    }
+
+                    .qty-value {
+                        font-weight: 700;
+                        width: 20px;
+                        text-align: center;
+                    }
+                </style>
+
+                <div class="model-grid">
+                    <!-- Model 1 -->
+                    <div class="model-card" id="card-1">
+                        <img src="product-images/model-1.jpg" class="model-img" alt="Цветен триъгълник">
+                        <div class="model-name">Цветен триъгълник</div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="updateQty(1, -1)">-</button>
+                            <span class="qty-value" id="qty-1">0</span>
+                            <button type="button" class="qty-btn" onclick="updateQty(1, 1)">+</button>
+                        </div>
+                    </div>
+                    <!-- Model 2 -->
+                    <div class="model-card" id="card-2">
+                        <img src="product-images/model-2.jpg" class="model-img" alt="Зелен триъгълник">
+                        <div class="model-name">Зелен триъгълник</div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="updateQty(2, -1)">-</button>
+                            <span class="qty-value" id="qty-2">0</span>
+                            <button type="button" class="qty-btn" onclick="updateQty(2, 1)">+</button>
+                        </div>
+                    </div>
+                    <!-- Model 3 -->
+                    <div class="model-card" id="card-3">
+                        <img src="product-images/model-3.jpg" class="model-img" alt="Разбито пространство">
+                        <div class="model-name">Разбито пространство</div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="updateQty(3, -1)">-</button>
+                            <span class="qty-value" id="qty-3">0</span>
+                            <button type="button" class="qty-btn" onclick="updateQty(3, 1)">+</button>
+                        </div>
+                    </div>
+                    <!-- Model 4 -->
+                    <div class="model-card" id="card-4">
+                        <img src="product-images/model-4.jpg" class="model-img" alt="Зелена гора">
+                        <div class="model-name">Зелена гора</div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="updateQty(4, -1)">-</button>
+                            <span class="qty-value" id="qty-4">0</span>
+                            <button type="button" class="qty-btn" onclick="updateQty(4, 1)">+</button>
+                        </div>
+                    </div>
+                    <!-- Model 5 -->
+                    <div class="model-card" id="card-5">
+                        <img src="product-images/model-5.jpg" class="model-img" alt="Синьо фламинго">
+                        <div class="model-name">Синьо фламинго</div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="updateQty(5, -1)">-</button>
+                            <span class="qty-value" id="qty-5">0</span>
+                            <button type="button" class="qty-btn" onclick="updateQty(5, 1)">+</button>
+                        </div>
+                    </div>
+                    <!-- Model 6 -->
+                    <div class="model-card" id="card-6">
+                        <img src="product-images/model-6.jpg" class="model-img" alt="Играч">
+                        <div class="model-name">Играч</div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="updateQty(6, -1)">-</button>
+                            <span class="qty-value" id="qty-6">0</span>
+                            <button type="button" class="qty-btn" onclick="updateQty(6, 1)">+</button>
+                        </div>
+                    </div>
+                    <!-- Model 7 -->
+                    <div class="model-card" id="card-7">
+                        <img src="product-images/model-7.jpg" class="model-img" alt="Изгубен в морето">
+                        <div class="model-name">Изгубен в морето</div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="updateQty(7, -1)">-</button>
+                            <span class="qty-value" id="qty-7">0</span>
+                            <button type="button" class="qty-btn" onclick="updateQty(7, 1)">+</button>
+                        </div>
+                    </div>
+                    <!-- Model 8 -->
+                    <div class="model-card" id="card-8">
+                        <img src="product-images/model-8.jpg" class="model-img" alt="Червенокоса красавица">
+                        <div class="model-name">Червенокоса красавица</div>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="updateQty(8, -1)">-</button>
+                            <span class="qty-value" id="qty-8">0</span>
+                            <button type="button" class="qty-btn" onclick="updateQty(8, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hidden inputs for form -->
+                <input type="hidden" id="model-data" name="model_data" value="">
+
+
+                <!-- Price Display -->
+                <div class="price-display">
+                    <div class="price-breakdown">
+                        <span>Количество:</span>
+                        <span id="selected-quantity">1 брой</span>
+                    </div>
+                    <div class="price-breakdown">
+                        <span>Цена на брой:</span>
+                        <div class="price-breakdown">
+                            <span>Цена на брой:</span>
+                            <span id="unit-price">10.00 €</span>
+                        </div>
+                        <div class="total-price" id="total-price">10 €</div>
+                        <div class="savings" id="savings-text" style="opacity: 0;">Спестявате 2 €</div>
+                    </div>
+
+                    <!-- Order Form -->
+                    <form class="order-form" id="orderForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Име <span class="required">*</span></label>
+                                <input type="text" class="form-input" name="firstName" placeholder="Иван" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Фамилия <span class="required">*</span></label>
+                                <input type="text" class="form-input" name="lastName" placeholder="Иванов" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Телефон <span class="required">*</span></label>
+                            <input type="tel" class="form-input" name="phone" placeholder="+359 888 123 456" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Град <span class="required">*</span></label>
+                            <input type="text" class="form-input" name="city" placeholder="София" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Куриер <span class="required">*</span></label>
+                            <div class="courier-options">
+                                <div class="courier-option">
+                                    <input type="radio" name="courier" id="econt" value="econt" required checked>
+                                    <label for="econt">Еконт</label>
+                                </div>
+                                <div class="courier-option">
+                                    <input type="radio" name="courier" id="speedy" value="speedy" required>
+                                    <label for="speedy">Спиди</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Офис на куриер <span class="required">*</span></label>
+                            <input type="text" class="form-input" name="office"
+                                placeholder="Офис София - Централна гара" required>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            Поръчай за <span id="btn-price">10 €</span>
+                        </button>
+
+                        <p class="form-note">Плащане на куриера при получаване (Наложен платеж)</p>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div class="success-message" id="successMessage">
+                        <div class="success-icon">✓</div>
+                        <h3>Поръчката е приета!</h3>
+                        <p>Благодарим ви! Ще се свържем с вас скоро за потвърждение.</p>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <script>
+        // Model Data
+        const models = {
+            1: "Цветен триъгълник",
+            2: "Зелен триъгълник",
+            3: "Разбито пространство",
+            4: "Зелена гора",
+            5: "Синьо фламинго",
+            6: "Играч",
+            7: "Изгубен в морето",
+            8: "Червенокоса красавица"
+        };
+
+        let modelQtys = {
+            1: 0, 2: 0, 3: 0, 4: 0,
+            5: 0, 6: 0, 7: 0, 8: 0
+        };
+
+        const totalPriceEl = document.getElementById('total-price');
+        const unitPriceEl = document.getElementById('unit-price');
+        const selectedQuantityEl = document.getElementById('selected-quantity');
+        const savingsEl = document.getElementById('savings-text');
+        const btnPriceEl = document.getElementById('btn-price');
+        const modelDataInput = document.getElementById('model-data');
+
+        function updateQty(id, change) {
+            const current = modelQtys[id];
+            const newQty = Math.max(0, current + change); // Prevent negative
+
+            if (current !== newQty) {
+                modelQtys[id] = newQty;
+                document.getElementById(`qty-${id}`).textContent = newQty;
+
+                // Toggle active state
+                const card = document.getElementById(`card-${id}`);
+                if (newQty > 0) {
+                    card.classList.add('selected');
+                } else {
+                    card.classList.remove('selected');
+                }
+
+                updatePrice();
+            }
+        }
+
+        function getTotalQty() {
+            return Object.values(modelQtys).reduce((a, b) => a + b, 0);
+        }
+
+        function calculatePrice(qty) {
+            if (qty === 0) return 0;
+            if (qty === 1) return 10;
+            if (qty === 2) return 18;
+            if (qty === 3) return 23;
+
+            // For 4+, use linear extension of best price ~7.67
+            return 23 + ((qty - 3) * 7.67);
+        }
+
+        function updatePrice() {
+            const qty = getTotalQty();
+            const price = calculatePrice(qty);
+            const regularTotal = qty * 10;
+            const savings = regularTotal - price;
+            const unitPrice = qty > 0 ? (price / qty) : 10;
+
+            // Update UI
+            totalPriceEl.textContent = `${price.toFixed(2)} €`;
+            btnPriceEl.textContent = `${price.toFixed(2)} €`;
+            unitPriceEl.textContent = `${unitPrice.toFixed(2)} €`;
+
+            if (qty === 1) {
+                selectedQuantityEl.textContent = `${qty} брой`;
+            } else {
+                selectedQuantityEl.textContent = `${qty} броя`;
+            }
+
+            if (savings > 0.5) {
+                savingsEl.textContent = `Спестявате ${savings.toFixed(2)} €`;
+                savingsEl.style.opacity = '1';
+            } else {
+                savingsEl.style.opacity = '0';
+            }
+        }
+
+        // Form Submission
+        const orderForm = document.getElementById('orderForm');
+        const successMessage = document.getElementById('successMessage');
+
+        orderForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const qty = getTotalQty();
+            if (qty === 0) {
+                alert('Моля, изберете поне един часовник.');
+                return;
+            }
+
+            // Build summary string
+            let summaryParts = [];
+            for (let [id, count] of Object.entries(modelQtys)) {
+                if (count > 0) {
+                    summaryParts.push(`${models[id]} (${count} бр.)`);
+                }
+            }
+            const summaryString = summaryParts.join(', ');
+
+            const formData = new FormData(orderForm);
+            const data = Object.fromEntries(formData);
+            data.models = summaryString;
+            data.totalQty = qty;
+            data.totalPrice = calculatePrice(qty).toFixed(2);
+            data.currency = 'EUR';
+
+            console.log('Нова поръчка:', data);
+
+            orderForm.style.display = 'none';
+            successMessage.classList.add('show');
+
+            // Reset after delay
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+                orderForm.style.display = 'block';
+                orderForm.reset();
+
+                // Reset models
+                for (let id in modelQtys) {
+                    modelQtys[id] = 0;
+                    document.getElementById(`qty-${id}`).textContent = '0';
+                    document.getElementById(`card-${id}`).classList.remove('selected');
+                }
+                updatePrice();
+            }, 5000);
+        });
+
+        // Initial init
+        updatePrice();
+    </script>
+</body>
+
+</html>
